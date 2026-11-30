@@ -1,0 +1,56 @@
+{
+  "run": 3,
+  "train_rows": 4606,
+  "val_rows": 521,
+  "by_part": {
+    "backend-rules": {
+      "train": 1233,
+      "val": 149
+    },
+    "real-knowledge": {
+      "train": 2373,
+      "val": 268
+    },
+    "real-noinvent": {
+      "train": 54,
+      "val": 8
+    },
+    "chat-clean": {
+      "train": 238,
+      "val": 20
+    },
+    "mongo-chat": {
+      "train": 381,
+      "val": 48
+    },
+    "boost": {
+      "train": 327,
+      "val": 28
+    }
+  },
+  "by_source": {
+    "backend-rules": 1382,
+    "real-excel-why": 126,
+    "real-excel-type": 162,
+    "real-excel-violation": 162,
+    "real-excel-scope": 162,
+    "real-excel-size": 48,
+    "real-excel-topic": 32,
+    "real-mongo-kr": 51,
+    "real-mongo-mand": 720,
+    "real-mongo-tech": 16,
+    "real-glossary": 811,
+    "real-catalog": 317,
+    "real-corner": 34,
+    "real-noinvent": 62,
+    "chat": 230,
+    "chat-real": 28,
+    "mongo-chat": 429,
+    "boost": 355
+  },
+  "approx_tokens_per_row": {
+    "max": 2466,
+    "mean": 651
+  },
+  "left_out": "rules.jsonl, mongo_rooms.jsonl, harvested.jsonl (Python-teacher designs), chat.jsonl (replaced by chat_clean.jsonl)"
+}

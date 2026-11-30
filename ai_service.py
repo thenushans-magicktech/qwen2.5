@@ -130,6 +130,9 @@ def change(state_id: str, message: str, focus: Optional[dict] = None) -> dict:
     if r is None:
         return {"type": "no_change", "seconds": round(time.time() - t0, 1),
                 "answer": "I couldn't find a design change in that - try e.g. 'move the hob to Wall 1'."}
+    if r.get("no_diff"):  # understood, but the design already is that way - nothing to apply
+        return {"type": "no_difference", "answer": r["answer"], "fields": r["fields"],
+                "seconds": round(time.time() - t0, 1)}
     pend = design_edit.PENDING[r["id"]]
     out = {k: r.get(k) for k in ("summary", "changes", "conflicts", "not_built", "issues", "guidelines",
                                  "override_issues", "answer", "choices", "model", "fields")}

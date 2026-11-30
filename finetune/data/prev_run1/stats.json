@@ -1,0 +1,24 @@
+{
+  "train_rows": 1508,
+  "val_rows": 191,
+  "samples": 0,
+  "refused_samples": [],
+  "by_source": {
+    "rules": 726,
+    "ui": 6,
+    "mongo-rooms": 223,
+    "chat": 316,
+    "mongo-chat": 429
+  },
+  "by_teacher": {
+    "rules-teacher": 949,
+    "gemma4:E4B": 4,
+    "qwen2.5-coder:7b": 2,
+    "knowledge": 316,
+    "rule-tables": 429
+  },
+  "approx_tokens_per_row": {
+    "max": 2534,
+    "mean": 1326
+  }
+}

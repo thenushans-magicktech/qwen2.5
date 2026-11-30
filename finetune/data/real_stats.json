@@ -1,0 +1,198 @@
+{
+ "knowledge_rows_by_kind": {
+  "real-excel-why": 126,
+  "real-excel-type": 162,
+  "real-excel-violation": 162,
+  "real-excel-scope": 162,
+  "real-excel-size": 48,
+  "real-excel-topic": 32,
+  "real-mongo-kr": 51,
+  "real-mongo-mand": 720,
+  "real-mongo-tech": 16,
+  "real-glossary": 811,
+  "real-catalog": 317,
+  "real-corner": 34
+ },
+ "noinvent_rows": 62,
+ "chat_clean": {
+  "counts": {
+   "identity kept": 14,
+   "playbook dropped (aidesignernew-only guidance)": 22,
+   "playbook rewritten from the real rules": 28,
+   "playbook kept (real rule)": 6,
+   "rules kept (R ids + texts match the Excel)": 210,
+   "cabinets dropped (aidesignernew knowledge-pack notes)": 36
+  },
+  "examples": {
+   "dropped": [
+    {
+     "q": "Why is the sink placed under the window?",
+     "a": "In MagickHome kitchens the sink is centred under the window: you get daylight and fresh air while washing, and a view. That makes the window wall the wet zone; a wall water purifier, if needed, hangs "
+    },
+    {
+     "q": "How far should the hob be from a door?",
+     "a": "Keep the hob at least 600 mm from a door, out of the corners, with at least 300 mm of counter on both sides. A door next to the hob is a safety risk and a draught on the flame."
+    },
+    {
+     "q": "When should I choose an L-shaped kitchen?",
+     "a": "L-shape suits most rooms: the window wall plus one adjacent solid wall. Put the hob on the adjacent wall that is farther from the door."
+    },
+    {
+     "q": "When should I choose a U-shaped kitchen?",
+     "a": "Choose U (the window wall plus both adjacent walls) only when the aisle between the two side runs is at least 1200 mm and both side walls have a useful free run. It gives the most storage and counter."
+    },
+    {
+     "q": "When is a single-wall kitchen used?",
+     "a": "A single-wall kitchen is for narrow rooms, or when the other walls are blocked by doors."
+    },
+    {
+     "q": "How much free wall does a cabinet run need?",
+     "a": "A wall with less than 1200 mm of free run cannot carry cabinets."
+    },
+    {
+     "q": "Hinged shutters or lift-up doors for wall cabinets?",
+     "a": "Hinged shutters are the standard and cost least. Lift-up (flap-up) doors suit a modern look, or narrow kitchens where open doors would hit heads."
+    },
+    {
+     "q": "Should I add an open shelf?",
+     "a": "At most one, at a run end away from the hob, for daily jars, tea and coffee - and only if you like the open look. Open shelves gather grease and dust."
+    }
+   ],
+   "rewritten": [
+    {
+     "q": "Why can't the hob go on a wall with a window?",
+     "old": "The hob and chimney go on a solid wall with no window: wind from a window can blow the flame out, and the chimney needs a solid wall to mount on and vent from.",
+     "new": "The hob must not go directly under an operable window (mand-excel-0028, error level) - wind can blow the flame out and curtains or the window frame sit too close. mand-excel-0187 also says: avoid the hob directly under a window, a beam or a Wall Unit."
+    },
+    {
+     "q": "Can I put the hob right next to the sink?",
+     "old": "Better not. In L and U kitchens MagickHome puts the sink and the hob on different walls. If they must share a wall, keep at least 600-900 mm of counter between them - that is your preparation space, a",
+     "new": "Keep the sink and the hob apart: mand-excel-0006 requires at least 450 mm between them; mand-excel-0190 says ideally 600-900 mm and mand-excel-0099 prefers a 900 mm preparation counter between them. mand-excel-0191: avoid putting the sink and the hob on the sa"
+    },
+    {
+     "q": "Where do tall units go?",
+     "old": "Tall units (pantry, built-in oven or microwave) go at the END of a run, ideally the end nearest the entrance. Never in front of a window and never right beside the hob.",
+     "new": "Tall Unit Rules: one tall unit per kitchen (600 x 560), placed at the outer end of the design - start or end of a straight wall, start of the first or end of the last wall of an L / U - or beside a door; never mid-run. mand-excel-0100: a tall unit must never s"
+    },
+    {
+     "q": "Can I put a tall unit next to the hob?",
+     "old": "No - a tall unit right beside the hob blocks the counter you need while cooking and gets heat and grease on its side. Put it at the end of a run, ideally near the entrance.",
+     "new": "Not between the hob and the sink: mand-excel-0100 says the sink shall not be separated from the hob by a tall unit, and the Tall Unit Rules put the single tall unit at an outer end of the run (wall end or beside a door)."
+    },
+    {
+     "q": "What is the work triangle?",
+     "old": "The work triangle links the sink, the hob and the tall storage. Each leg should be about 1200-2700 mm, and no leg should cross the door path - short enough to save steps, long enough for counter space",
+     "new": "The work triangle links the refrigerator, the sink and the hob; mand-excel-0090 requires them to form a functional work triangle. Platform rule 131 rewards layouts where the household traffic path does not cross it."
+    },
+    {
+     "q": "What sink size should I choose?",
+     "old": "900 mm is the standard sink unit. Choose 1050 mm when the window wall has 3000+ mm free, 1200 mm (large or double bowl) only with 3600+ mm free, and 800 mm for small kitchens with under 2400 mm free. ",
+     "new": "The rule book sets the sink unit width by kitchen shape and size band, e.g. R2: 600 mm in a Small L-Shape, R13: 900 mm in a Medium L-Shape, R18: 1200 mm in a Large L-Shape. The catalogue has sink units of 600, 750, 800, 900, 1050, 1200 mm wide."
+    }
+   ],
+   "cabinets dropped": [
+    {
+     "q": "When should I use a Base Unit?",
+     "a": "General base storage under the counter. Choose it when: Drawer versions next to the hob for utensils and pans; shutter versions for bulk storage, cleaning items and bins. Avoid: Many narrow single-shutter units in one ru"
+    },
+    {
+     "q": "What is a Base Unit for?",
+     "a": "General base storage under the counter. Choose it when: Drawer versions next to the hob for utensils and pans; shutter versions for bulk storage, cleaning items and bins. Avoid: Many narrow single-shutter units in one ru"
+    },
+    {
+     "q": "When should I use a Base Sink Unit?",
+     "a": "Carcass under the sink bowl with room for pipes, waste bin and cleaning items. Choose it when: Always one per kitchen, centred under the window. Avoid: Placing it on a wall without the window when a usable window wall ex"
+    }
+   ]
+  },
+  "source_rows": 316
+ },
+ "designs": {
+  "kept": 1382,
+  "rejected": {
+   "schema: tall_units.: at least N items": 78,
+   "no connected l_shape wall set with N+ mm free on each wall": 50,
+   "no connected u_shape wall set with N+ mm free on each wall": 30,
+   "cylinder NONE not allowed by the stated fuel (LPG-N)": 17,
+   "exception: Error: degenerate wall (zero length)\n    at unit (/home/paviththanan/Desktop/ai": 9,
+   "engine hob overlaps a window (would contradict mand-excel-N)": 8,
+   "engine placed no sink unit": 4
+  },
+  "notes": {
+   "hob: engine N mm triple drawer - a not in menu -> HOB-N-NDRAWER": 643,
+   "RN-bug: engine placed a cylinder unit (gap-fill RN adjacency) although the fuel ": 176,
+   "sink: engine N mm sink single shutter not in menu -> SINK-N": 64,
+   "sink: engine N mm sink double drawer not in menu -> SINK-N": 12,
+   "sink: engine N mm sink double shutter not in menu -> SINK-N": 8
+  }
+ },
+ "design_json_parse_errors": 0,
+ "validation": {
+  "knowledge": {
+   "unknown_rule_ids": {},
+   "sink_under_window_claims": []
+  },
+  "noinvent": {
+   "unknown_rule_ids": {},
+   "sink_under_window_claims": []
+  },
+  "chat_clean": {
+   "unknown_rule_ids": {},
+   "sink_under_window_claims": []
+  },
+  "designs": {
+   "unknown_rule_ids": {},
+   "sink_under_window_claims": []
+  },
+  "mongo_chat+boost": {
+   "unknown_rule_ids": {},
+   "sink_under_window_claims": []
+  }
+ },
+ "tokens": {
+  "knowledge": {
+   "how": "estimate: chars / 3.6",
+   "rows": 2641,
+   "min": 24,
+   "p50": 75,
+   "p90": 107,
+   "p99": 147,
+   "max": 393,
+   "mean": 76,
+   "over_4096": 0
+  },
+  "noinvent": {
+   "how": "estimate: chars / 3.6",
+   "rows": 62,
+   "min": 45,
+   "p50": 73,
+   "p90": 107,
+   "p99": 117,
+   "max": 117,
+   "mean": 76,
+   "over_4096": 0
+  },
+  "chat_clean": {
+   "how": "estimate: chars / 3.6",
+   "rows": 258,
+   "min": 38,
+   "p50": 59,
+   "p90": 95,
+   "p99": 142,
+   "max": 143,
+   "mean": 66,
+   "over_4096": 0
+  },
+  "designs": {
+   "how": "estimate: chars / 3.6",
+   "rows": 1382,
+   "min": 2375,
+   "p50": 2508,
+   "p90": 2641,
+   "p99": 2688,
+   "max": 2758,
+   "mean": 2538,
+   "over_4096": 0
+  }
+ }
+}

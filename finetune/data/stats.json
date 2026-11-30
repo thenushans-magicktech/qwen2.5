@@ -1,21 +1,105 @@
 {
-  "train_rows": 936,
-  "val_rows": 111,
-  "samples": 0,
-  "refused_samples": [],
-  "by_source": {
-    "rules": 726,
-    "ui": 6,
-    "chat": 316
+  "run": 3,
+  "train_rows": 18412,
+  "val_rows": 1035,
+  "by_part": {
+    "backend-rules": {
+      "train": 1233,
+      "val": 149
+    },
+    "rule-mastery": {
+      "train": 13812,
+      "val": 514
+    },
+    "real-knowledge": {
+      "train": 2367,
+      "val": 268
+    },
+    "real-noinvent": {
+      "train": 54,
+      "val": 8
+    },
+    "chat-clean": {
+      "train": 238,
+      "val": 20
+    },
+    "mongo-chat": {
+      "train": 381,
+      "val": 48
+    },
+    "boost": {
+      "train": 327,
+      "val": 28
+    }
   },
-  "by_teacher": {
-    "rules-teacher": 726,
-    "gemma4:E4B": 4,
-    "qwen2.5-coder:7b": 2,
-    "knowledge": 316
+  "by_source": {
+    "rule-reverse": 1732,
+    "rule-list": 436,
+    "rule-recall": 5647,
+    "rule-contrast": 512,
+    "mongo-chat": 429,
+    "backend-rules": 1382,
+    "rule-scope": 976,
+    "real-mongo-mand": 720,
+    "rule-cloze": 676,
+    "rule-app": 355,
+    "real-excel-type": 162,
+    "rule-strict": 982,
+    "rule-compare": 510,
+    "real-excel-why": 124,
+    "rule-truefalse": 1742,
+    "real-glossary": 811,
+    "real-noinvent": 62,
+    "boost": 355,
+    "rule-why": 230,
+    "rule-violation": 323,
+    "real-excel-topic": 32,
+    "real-corner": 34,
+    "real-excel-violation": 162,
+    "real-catalog": 317,
+    "real-excel-size": 48,
+    "chat": 230,
+    "rule-noinvent": 205,
+    "chat-real": 28,
+    "real-excel-scope": 162,
+    "real-mongo-kr": 51,
+    "real-mongo-tech": 12
   },
   "approx_tokens_per_row": {
-    "max": 2534,
-    "mean": 1637
+    "max": 2466,
+    "mean": 222
+  },
+  "designs_file": "/home/paviththanan/Desktop/aidesign/aidesignernew/finetune/data/real_designs.jsonl",
+  "rule_weight": 3,
+  "backup": "/home/paviththanan/Desktop/aidesign/aidesignernew/finetune/data/prev_run3a",
+  "left_out": "rules.jsonl, mongo_rooms.jsonl, harvested.jsonl (Python-teacher designs), chat.jsonl (replaced by chat_clean.jsonl)",
+  "tokens": {
+    "how": "Qwen3.5 tokenizer (models/magick-qwen-lora)",
+    "train_tokens": 5608911,
+    "share": {
+      "backend-rules": "4027388 tokens (71.8%) in 1233 rows, mean 3266",
+      "rule-mastery": "1324974 tokens (23.6%) in 13812 rows, mean 95",
+      "real-knowledge": "184349 tokens (3.3%) in 2367 rows, mean 77",
+      "real-noinvent": "5063 tokens (0.1%) in 54 rows, mean 93",
+      "chat-clean": "16903 tokens (0.3%) in 238 rows, mean 71",
+      "mongo-chat": "26416 tokens (0.5%) in 381 rows, mean 69",
+      "boost": "23818 tokens (0.4%) in 327 rows, mean 72"
+    },
+    "answer_token_share (what the loss trains on)": {
+      "backend-rules": "985641 (53.1%)",
+      "rule-mastery": "724584 (39.0%)",
+      "real-knowledge": "103812 (5.6%)",
+      "real-noinvent": "3187 (0.2%)",
+      "chat-clean": "11357 (0.6%)",
+      "mongo-chat": "14056 (0.8%)",
+      "boost": "13614 (0.7%)"
+    },
+    "over_max_seq": 0,
+    "packed_rows_greedy": 1652,
+    "packed_rows_bfd_lower_bound": 1371,
+    "t4_time": {
+      "2_epochs": "3304 packed-row-epochs ~ 3.2 h on a T4",
+      "3_epochs": "4956 packed-row-epochs ~ 4.8 h on a T4"
+    }
   }
 }

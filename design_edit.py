@@ -322,6 +322,13 @@ def apply_change(ctx: dict, p0, change: dict):
         requested["hob_center_mm"] = p.hob_center_mm
         what.append(f"hob centre: {change['hob_center_mm']} mm")
     if change.get("tall_units") is not None:
+        # a tall unit stands at a run end on a wall WITH cabinets - one asked for elsewhere goes to a cabinet wall
+        names = {w: lbl for lbl, w in L.items()}
+        for t in change["tall_units"]:
+            if t.get("wall") in L and p.cabinet_walls and L[t["wall"]] not in p.cabinet_walls:
+                moved = names.get(p.cabinet_walls[0], p.cabinet_walls[0])
+                what.append(f"{t['wall']} has no cabinets - tall unit goes to {moved}")
+                t["wall"] = moved
         talls = [(L[t["wall"]], aid[t["unit"]]) for t in change["tall_units"] if t["wall"] in L and t["unit"] in aid]
         if talls != p.tall_units:
             p.tall_units = talls
@@ -504,15 +511,76 @@ def _log_edit(old_report: dict, report: dict, what: list[str], request: str, ove
         {"t": time.time(), "request": request, "changes": what, "override": override}]
 
 
+_NUM = {"one": 1, "single": 1, "1": 1, "two": 2, "2": 2, "three": 3, "3": 3, "no": 0, "zero": 0, "0": 0}
+
+
+def _apply_tall_count(ctx: dict, p0, request: str, change: dict) -> None:
+    """A number of tall units in the request ("place one tall unit", "only two tall units", "remove one tall unit",
+    "no tall unit") is applied exactly - a small model often just repeats the current list."""
+    m = re.search(r"\b(remove|delete|drop|take out)?\s*(?:only\s+|just\s+)?(one|single|1|two|2|three|3|no|zero|0)"
+                  r"\s+(?:more\s+)?tall", request.lower())
+    if not m:
+        return
+    n = _NUM[m.group(2)]
+    have = [{"wall": ctx["names"].get(w, w), "unit": ctx["aid_to_code"].get(a)} for w, a in (p0.tall_units or [])]
+    have = [t for t in have if t["unit"]]
+    proposed = change.get("tall_units")
+    pool = list(proposed) if proposed else []
+    for t in have:  # the model's picks first, then the current ones - for "keep N"
+        if t not in pool:
+            pool.append(t)
+    # a tall unit needs a run end on a wall WITH cabinets - those first (stable: keeps the order above)
+    cab = {ctx["names"].get(w, w) for w in (p0.cabinet_walls or [])}
+    pool.sort(key=lambda t: t.get("wall") not in cab)
+    if m.group(1):  # "remove one tall unit": one fewer than now
+        target = max(0, len(have) - max(n, 1))
+        change["tall_units"] = have[:target]
+    elif len(pool) >= n:
+        change["tall_units"] = pool[:n]
+    # asking for more than the model offered: keep its answer (the rule engine fills what fits)
+
+
+def _no_difference(ctx: dict, p0, change: dict) -> Optional[dict]:
+    """The model understood a change, but it is what the design already has (or names a unit the catalogue lacks).
+    Say so plainly - a chat answer here would wrongly claim it changed the design. None = no change was asked."""
+    asked = {k: v for k, v in change.items() if v not in (None, "", [], {}, "NONE")}
+    if not asked:
+        return None
+    names, code = ctx["names"], ctx["aid_to_code"]
+    lines = []
+    if "tall_units" in asked:
+        unknown = [t.get("unit") for t in asked["tall_units"]
+                   if t.get("unit") not in ctx["code_to_aid"] or t.get("wall") not in ctx["labels"]]
+        if unknown:
+            lines.append("I couldn't match that tall unit to the catalogue (" + ", ".join(map(str, unknown)) + ").")
+        have = [f"{code.get(a, 'tall unit')} on {names.get(w, w)}" for w, a in (p0.tall_units or [])]
+        lines.append(f"The design has {len(have)} tall unit{'s' if len(have) != 1 else ''}"
+                     + (": " + ", ".join(have) if have else "") + ".")
+        if len(have) > 1:
+            lines.append("(MagickHome's Tall Unit Rules allow one per kitchen, so the drawing shows only the first "
+                         "unless you choose to override the rule.)")
+    for key, attr in (("sink_wall", "sink_wall_id"), ("hob_wall", "hob_wall_id")):
+        if key in asked:
+            lines.append(f"The {key.split('_')[0]} is already on {names.get(getattr(p0, attr), getattr(p0, attr))}.")
+    if "cabinet_walls" in asked:
+        lines.append("Cabinets are already on " + ", ".join(names.get(w, w) for w in p0.cabinet_walls) + ".")
+    if not lines:
+        lines.append("That is what the design already has.")
+    return {"no_diff": True, "fields": sorted(asked),
+            "answer": "Nothing to change - " + " ".join(lines)
+                      + " Ask for something different, e.g. 'move the tall unit to Wall 1'."}
+
+
 def propose(job: dict, request: str, focus: Optional[dict] = None) -> Optional[dict]:
     """Understand and evaluate a change. None = it was not a design change (answer it as a question)."""
     t0 = time.time()
     ctx = _context(job)
     p0 = proposal_from_dict((job.get("report") or {}).get("proposal") or {})
     got = understand(ctx, p0, request, focus)
+    _apply_tall_count(ctx, p0, request, got["change"])
     proposal, prefs, requested, what = apply_change(ctx, p0, got["change"])
     if not requested:
-        return None
+        return _no_difference(ctx, p0, got.get("change") or {})
     old_rep = job.get("report") or {}
     before_issues = set(old_rep.get("validation_issues") or []) | set((old_rep.get("layout") or {}).get("warnings") or [])
     probe = copy.deepcopy(proposal)

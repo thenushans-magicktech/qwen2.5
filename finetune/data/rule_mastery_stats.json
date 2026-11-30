@@ -1,0 +1,63 @@
+{
+ "rules": {
+  "excel": 81,
+  "platform": 17,
+  "mand": 240,
+  "tech": 16
+ },
+ "rows": 5118,
+ "rows_by_kind": {
+  "rule-recall": 2019,
+  "rule-reverse": 620,
+  "rule-contrast": 182,
+  "rule-compare": 182,
+  "rule-cloze": 240,
+  "rule-truefalse": 620,
+  "rule-strict": 354,
+  "rule-why": 80,
+  "rule-violation": 113,
+  "rule-scope": 354,
+  "rule-app": 127,
+  "rule-list": 152,
+  "rule-noinvent": 75
+ },
+ "rows_per_rule": {
+  "excel": {
+   "min": 12,
+   "mean": 16.4,
+   "max": 20
+  },
+  "platform": {
+   "min": 13,
+   "mean": 13.9,
+   "max": 16
+  },
+  "mand": {
+   "min": 12,
+   "mean": 13.0,
+   "max": 14
+  },
+  "tech": {
+   "min": 12,
+   "mean": 13.5,
+   "max": 15
+  }
+ },
+ "rules_with_lookalikes": 182,
+ "system_messages": {
+  "You are the MagickHome kitchen designer ": 2020,
+  "You are a helpful assistant.": 1027,
+  "none": 2071
+ },
+ "tokens": {
+  "total": 490475,
+  "mean": 95,
+  "max": 399
+ },
+ "verify": {
+  "quotes_checked": 5126,
+  "bad_quotes": [],
+  "n_bad_quotes": 0,
+  "unknown_ids": {}
+ }
+}

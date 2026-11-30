@@ -262,7 +262,9 @@ def answer(job: dict, question: str, history: Optional[list[dict]] = None, focus
     system = SYSTEM + "\n\nDESIGN FACTS:\n" + design_facts(job, placements)
     if not placements:
         system += ("\n\nThe exact cabinet sizes and positions in the customer's design come from the rule engine: "
-                   "take the clicked item's size and wall as true and explain the DECISION behind it.")  # same for every turn: llama.cpp reuses its cache
+                   "take the clicked item's size and wall as true and explain the DECISION behind it. "
+                   "You only answer here - you cannot change the design: never say you added, moved, removed or "
+                   "changed anything.")  # same for every turn: llama.cpp reuses its cache
     user = question.strip()
     if focus:
         bits = [focus.get("title"), focus.get("sub")] + list(focus.get("lines") or [])[:6]
